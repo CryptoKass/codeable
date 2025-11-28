@@ -1,0 +1,42 @@
+{
+  "name": "codeable",
+  "version": "0.0.1",
+  "description": "",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./ai-sdk": {
+      "types": "./dist/ai-sdk/index.d.ts",
+      "import": "./dist/ai-sdk/index.mjs",
+      "require": "./dist/ai-sdk/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/ai-sdk/index.ts --format cjs,esm --dts",
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^24.7.0",
+    "dotenv": "^17.2.3",
+    "tsup": "^8.5.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "^2.0.74",
+    "ai": "^5.0.60",
+    "json-schema-to-typescript": "^15.0.4",
+    "zod": "^4.1.12",
+    "zod-to-ts": "^1.2.0"
+  }
+}
